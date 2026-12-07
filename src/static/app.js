@@ -12,8 +12,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const searchInput = document.getElementById("activity-search");
   const searchButton = document.getElementById("search-button");
   const categoryFilters = document.querySelectorAll(".category-filter");
+  const difficultyFilters = document.querySelectorAll(".difficulty-filter");
   const dayFilters = document.querySelectorAll(".day-filter");
   const timeFilters = document.querySelectorAll(".time-filter");
+  const themeToggle = document.getElementById("theme-toggle");
 
   // Authentication elements
   const loginButton = document.getElementById("login-button");
@@ -37,9 +39,26 @@ document.addEventListener("DOMContentLoaded", () => {
   // State for activities and filters
   let allActivities = {};
   let currentFilter = "all";
+  let currentDifficulty = "all";
   let searchQuery = "";
   let currentDay = "";
   let currentTimeRange = "";
+
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+    document.body.classList.toggle("dark-mode", isDark);
+    themeToggle.textContent = isDark ? "Light mode" : "Dark mode";
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+  }
+
+  applyTheme(localStorage.getItem("theme"));
+  themeToggle.addEventListener("click", () => {
+    const nextTheme = document.body.classList.contains("dark-mode")
+      ? "light"
+      : "dark";
+    localStorage.setItem("theme", nextTheme);
+    applyTheme(nextTheme);
+  });
 
   const sharedActivity = new URLSearchParams(window.location.search).get("activity");
   if (sharedActivity) {
@@ -431,6 +450,18 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
+      const hasDifficulty = ["Beginner", "Intermediate", "Advanced"].includes(
+        details.difficulty
+      );
+      if (
+        (currentDifficulty === "all" && hasDifficulty) ||
+        (currentDifficulty !== "all" &&
+          hasDifficulty &&
+          details.difficulty !== currentDifficulty)
+      ) {
+        return;
+      }
+
       // Apply weekend filter if selected
       if (currentTimeRange === "weekend" && details.schedule_details) {
         const activityDays = details.schedule_details.days;
@@ -651,6 +682,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // Update current filter and display filtered activities
       currentFilter = button.dataset.category;
+      displayFilteredActivities();
+    });
+  });
+
+  difficultyFilters.forEach((button) => {
+    button.addEventListener("click", () => {
+      difficultyFilters.forEach((filter) => {
+        filter.classList.remove("active");
+        filter.setAttribute("aria-pressed", "false");
+      });
+      button.classList.add("active");
+      button.setAttribute("aria-pressed", "true");
+      currentDifficulty = button.dataset.difficulty;
       displayFilteredActivities();
     });
   });

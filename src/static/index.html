@@ -11,6 +11,14 @@
       <h1>Mergington High School</h1>
       <h2>Extracurricular Activities</h2>
       <div id="user-controls">
+        <button
+          id="theme-toggle"
+          class="icon-button theme-toggle"
+          type="button"
+          aria-pressed="false"
+        >
+          Dark mode
+        </button>
         <div id="user-status">
           <button id="login-button" class="icon-button">
             <span class="user-icon">👤</span>
@@ -62,6 +70,40 @@
                 </button>
                 <button class="category-filter" data-category="technology">
                   Technology
+                </button>
+              </div>
+            </div>
+
+            <div class="filter-container">
+              <div class="filter-label">Filter by difficulty:</div>
+              <div class="difficulty-filters" id="difficulty-filters">
+                <button
+                  class="difficulty-filter active"
+                  data-difficulty="all"
+                  aria-pressed="true"
+                >
+                  All
+                </button>
+                <button
+                  class="difficulty-filter"
+                  data-difficulty="Beginner"
+                  aria-pressed="false"
+                >
+                  Beginner
+                </button>
+                <button
+                  class="difficulty-filter"
+                  data-difficulty="Intermediate"
+                  aria-pressed="false"
+                >
+                  Intermediate
+                </button>
+                <button
+                  class="difficulty-filter"
+                  data-difficulty="Advanced"
+                  aria-pressed="false"
+                >
+                  Advanced
                 </button>
               </div>
             </div>
