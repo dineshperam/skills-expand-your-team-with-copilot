@@ -572,6 +572,7 @@ footer {
 }
 
 .category-filters,
+.difficulty-filters,
 .day-filters,
 .time-filters {
   display: flex;
@@ -580,6 +581,7 @@ footer {
 }
 
 .category-filter,
+.difficulty-filter,
 .day-filter,
 .time-filter {
   background-color: var(--background);
@@ -593,6 +595,7 @@ footer {
 }
 
 .category-filter.active,
+.difficulty-filter.active,
 .day-filter.active,
 .time-filter.active {
   background-color: var(--primary);
@@ -601,6 +604,7 @@ footer {
 }
 
 .category-filter:hover,
+.difficulty-filter:hover,
 .day-filter:hover,
 .time-filter:hover {
   background-color: var(--primary-light);
@@ -651,6 +655,9 @@ footer {
   position: absolute;
   top: 10px;
   right: 15px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 #user-status {
@@ -697,4 +704,39 @@ footer {
 
 #logout-button:hover {
   background-color: rgba(255, 255, 255, 0.3);
+}
+
+body.dark-mode {
+  color-scheme: dark;
+  --primary: #5268b5;
+  --primary-light: #7488d0;
+  --primary-dark: #273775;
+  --background: #151a22;
+  --surface: #202733;
+  --text-primary: #e5e9f0;
+  --text-secondary: #b0bac8;
+  --border: #3b4655;
+  --border-light: #303a47;
+  --border-focus: #536273;
+  --success-light: #183c2b;
+  --warning-light: #4a3918;
+  --error-light: #482326;
+  --info-light: #1b3842;
+}
+
+body,
+section,
+.sidebar-filters,
+.activity-card,
+.modal-content,
+.no-results {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background-color: var(--surface);
+  color: var(--text-primary);
+  border-color: var(--border);
 }
