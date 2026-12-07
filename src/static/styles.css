@@ -190,6 +190,40 @@ section h3 {
   justify-content: center;
 }
 
+.share-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.share-actions a,
+.share-actions button {
+  color: var(--primary);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.share-actions a:hover,
+.share-actions button:hover {
+  background: var(--border);
+}
+
+.activity-card .share-status {
+  overflow-wrap: anywhere;
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+}
+
+.share-status:empty {
+  display: none;
+}
+
 /* Activity Tag */
 .activity-tag {
   position: absolute;

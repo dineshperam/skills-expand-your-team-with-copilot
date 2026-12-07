@@ -41,6 +41,12 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentDay = "";
   let currentTimeRange = "";
 
+  const sharedActivity = new URLSearchParams(window.location.search).get("activity");
+  if (sharedActivity) {
+    searchInput.value = sharedActivity;
+    searchQuery = sharedActivity;
+  }
+
   // Authentication state
   let currentUser = null;
 
@@ -569,7 +575,41 @@ document.addEventListener("DOMContentLoaded", () => {
         `
         }
       </div>
+      <div class="share-actions">
+        <span>Share:</span>
+        <a class="share-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="share-facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <button type="button" class="copy-link-button">Copy link</button>
+      </div>
+      <p class="share-status" role="status"></p>
     `;
+
+    const activityUrl = new URL(window.location.pathname, window.location.origin);
+    activityUrl.searchParams.set("activity", name);
+    const whatsappUrl = new URL("https://wa.me/");
+    whatsappUrl.searchParams.set("text", `Check out ${name}: ${activityUrl.href}`);
+    const facebookUrl = new URL("https://www.facebook.com/sharer/sharer.php");
+    facebookUrl.searchParams.set("u", activityUrl.href);
+
+    const whatsappLink = activityCard.querySelector(".share-whatsapp");
+    whatsappLink.href = whatsappUrl.href;
+    whatsappLink.setAttribute("aria-label", `Share ${name} on WhatsApp`);
+    const facebookLink = activityCard.querySelector(".share-facebook");
+    facebookLink.href = facebookUrl.href;
+    facebookLink.setAttribute("aria-label", `Share ${name} on Facebook`);
+
+    const copyButton = activityCard.querySelector(".copy-link-button");
+    const shareStatus = activityCard.querySelector(".share-status");
+    copyButton.setAttribute("aria-label", `Copy link to ${name}`);
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(activityUrl.href);
+        shareStatus.textContent = "Link copied.";
+      } catch (error) {
+        console.error("Error copying activity link:", error);
+        shareStatus.textContent = `Unable to copy. Select and copy this link: ${activityUrl.href}`;
+      }
+    });
 
     // Add click handlers for delete buttons
     const deleteButtons = activityCard.querySelectorAll(".delete-participant");
